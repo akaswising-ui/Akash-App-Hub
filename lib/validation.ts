@@ -6,6 +6,7 @@ export const categories = [
 ] as const;
 
 export const uploadRequestSchema = z.object({
+  submissionId: z.string().uuid().optional(),
   fileName: z.string().trim().min(1).max(180),
   contentType: z.string().trim().min(3).max(120),
   size: z.number().int().positive().max(500 * 1024 * 1024),
@@ -25,11 +26,8 @@ export const submissionSchema = z.object({
 });
 
 const appTypes = new Set([
-  "application/vnd.android.package-archive",
-  "application/octet-stream",
-  "application/zip",
-  "application/x-zip-compressed",
-  "application/vnd.android.aab"
+  "application/vnd.android.package-archive", "application/octet-stream",
+  "application/zip", "application/x-zip-compressed", "application/vnd.android.aab"
 ]);
 const iconTypes = new Set(["image/png", "image/jpeg", "image/webp", "image/svg+xml"]);
 
